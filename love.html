@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ชอบนะ 💕</title>
+    <!-- โหลด Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- โหลดฟอนต์ภาษาไทยน่ารักๆ จาก Google Fonts (Mali และ Prompt) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Mali:ital,wght@0,400;0,600;0,700;1,400&family=Prompt:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        'mali': ['Mali', 'cursive'],
+                        'prompt': ['Prompt', 'sans-serif'],
+                    },
+                    colors: {
+                        pinkPastel: {
+                            50: '#fff5f7',
+                            100: '#ffe4e9',
+                            200: '#fecdd6',
+                            300: '#fda4b5',
+                            400: '#fb718d',
+                            500: '#f43f66',
+                            600: '#e11d48',
+                        }
+                    },
+                    animation: {
+                        'float': 'float 6s ease-in-out infinite',
+                        'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'bounce-gentle': 'bounceGentle 2s infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-12px)' },
+                        },
+                        bounceGentle: {
+                            '0%, 100%': { transform: 'translateY(-5%)', animationTimingFunction: 'cubic-bezier(0.8, 0, 1, 1)' },
+                            '50%': { transform: 'translateY(0)', animationTimingFunction: 'cubic-bezier(0, 0, 0.2, 1)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* สไตล์เพิ่มเติมสำหรับแอนิเมชันหัวใจลอยและกลีบดอกไม้ */
+        body {
+            background: linear-gradient(135deg, #ffffff 0%, #ffe4e9 50%, #fecdd6 100%);
+            overflow: hidden; /* ป้องกัน scrollbar เวลามีหัวใจลอยหรือปุ่มหนี */
+            user-select: none; /* ป้องกันการคลุมดำข้อความเวลาพยายามกดปุ่ม */
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        /* หัวใจลอยพื้นหลัง */
+        .floating-heart {
+            position: fixed;
+            bottom: -50px;
+            pointer-events: none;
+            z-index: 0;
+            animation: riseUp linear forwards;
+        }
+
+        @keyframes riseUp {
+            0% {
+                transform: translateY(0) rotate(0deg) scale(0.8);
+                opacity: 0;
+            }
+            15% {
+                opacity: 0.7;
+            }
+            85% {
+                opacity: 0.7;
+            }
+            100% {
+                transform: translateY(-110vh) rotate(360deg) scale(1.2);
+                opacity: 0;
+            }
+        }
+
+        /* กลีบดอกไม้/หัวใจโปรยปรายหน้าสอง */
+        .confetti-item {
+            position: fixed;
+            top: -30px;
+            pointer-events: none;
+            z-index: 30;
+            animation: fallDown linear forwards;
+        }
+
+        @keyframes fallDown {
+            0% {
+                transform: translateY(0) rotate(0deg) translateX(0);
+                opacity: 1;
+            }
+            50% {
+                transform: translateY(50vh) rotate(180deg) translateX(25px);
+            }
+            100% {
+                transform: translateY(105vh) rotate(360deg) translateX(-25px);
+                opacity: 0.3;
+            }
+        }
+
+        /* เอฟเฟกต์กระจกฝ้า (Glassmorphism) */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 2px solid rgba(255, 255, 255, 0.9);
+            box-shadow: 0 20px 40px -15px rgba(244, 63, 102, 0.25);
+        }
+
+        /* การเคลื่อนที่ที่นุ่มนวลแต่รวดเร็วของปุ่มไม่รับ */
+        #btn-reject {
+            transition: all 0.22s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+    </style>
+</head>
+<body class="font-mali min-h-screen w-screen flex items-center justify-center relative p-4">
+
+    <!-- พื้นที่สำหรับหัวใจลอยพื้นหลัง -->
+    <div id="hearts-container" class="fixed inset-0 pointer-events-none overflow-hidden z-0"></div>
+
+    <!-- ================= หน้าแรก: หน้าสารภาพรัก ================= -->
+    <main id="page-confess" class="relative z-10 w-full max-w-md transition-all duration-500 transform scale-100 opacity-100">
+        <div class="glass-card rounded-3xl p-8 sm:p-10 text-center flex flex-col items-center justify-center relative overflow-visible">
+            
+            <!-- ไอคอนหัวใจน่ารักด้านบน -->
+            <div class="w-20 h-20 bg-pinkPastel-100 rounded-full flex items-center justify-center mb-6 shadow-inner animate-bounce-gentle">
+                <span class="text-4xl sm:text-5xl">💌</span>
+            </div>
+
+            <!-- ข้อความหลัก "ชอบนะ" -->
+            <h1 class="text-5xl sm:text-6xl font-bold text-pinkPastel-500 tracking-wide mb-3 drop-shadow-sm">
+                ชอบนะ <span class="inline-block animate-pulse">💖</span>
+            </h1>
+            
+            <p class="font-prompt text-gray-500 text-sm sm:text-base mb-8">
+                คิดมานานแล้ว... อยากบอกให้รู้สักที 🥺
+            </p>
+
+            <!-- พื้นที่ปุ่มกด -->
+            <div id="buttons-wrapper" class="flex flex-wrap items-center justify-center gap-4 w-full min-h-[60px]">
+                <!-- ปุ่ม "รับไหม" -->
+                <button id="btn-accept" 
+                    class="px-8 py-3.5 bg-gradient-to-r from-pinkPastel-400 to-pinkPastel-500 hover:from-pinkPastel-500 hover:to-pinkPastel-600 text-white font-bold text-lg sm:text-xl rounded-full shadow-lg shadow-pinkPastel-300/60 transform hover:scale-105 active:scale-95 transition-all duration-200 cursor-pointer flex items-center gap-2 z-20">
+                    <span>รับไหม</span>
+                    <span>🥰</span>
+                </button>
+
+                <!-- ปุ่ม "ไม่รับ" (จะกระโดดหนีเมื่อเอาเมาส์ชี้หรือกด) -->
+                <button id="btn-reject" 
+                    class="px-7 py-3.5 bg-white hover:bg-pinkPastel-50 text-pinkPastel-400 border-2 border-pinkPastel-200 font-semibold text-lg sm:text-xl rounded-full shadow-md cursor-pointer z-30">
+                    ไม่รับ
+                </button>
+            </div>
+        </div>
+    </main>
+
+    <!-- ================= หน้าที่สอง: หน้าแสดงรูปช่อดอกไม้เมื่อกดรับ ================= -->
+    <section id="page-success" class="hidden relative z-10 w-full max-w-md transition-all duration-700 transform scale-95 opacity-0">
+        <div class="glass-card rounded-3xl p-6 sm:p-8 text-center flex flex-col items-center">
+            
+            <!-- หัวข้อด้านบน -->
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 bg-pinkPastel-100 text-pinkPastel-600 rounded-full text-sm font-semibold mb-4">
+                <span>✨ เย้! น่ารักที่สุดเลย ✨</span>
+            </div>
+
+            <!-- กรอบรูปช่อดอกไม้ -->
+            <div class="relative w-full max-w-[280px] sm:max-w-[310px] aspect-[3/4] rounded-2xl overflow-hidden shadow-xl shadow-pinkPastel-300/50 border-4 border-white mb-6 group bg-pinkPastel-50">
+                <!-- รูปภาพช่อดอกกุหลาบสีแดงเข้มห่อกระดาษสีดำผูกโบว์แดงตามที่ผู้ใช้แนบมา -->
+                <img id="bouquet-image" 
+                     src="Dark Red Roses Bouquet 🥀 _ Romantic Floral Aesthetic.jpe" 
+                     alt="ช่อดอกกุหลาบสีแดงสุดโรแมนติก" 
+                     onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1582794543139-8ac9cb0f7b11?auto=format&fit=crop&w=800&q=80';"
+                     class="w-full h-full object-cover object-center transform group-hover:scale-105 transition-transform duration-700">
+                
+                <!-- แสงเงาตกแต่งมุมภาพ -->
+                <div class="absolute inset-0 bg-gradient-to-t from-black/30 via-transparent to-transparent pointer-events-none"></div>
+                <span class="absolute bottom-3 right-3 text-2xl drop-shadow-md animate-pulse">🌹</span>
+            </div>
+
+            <!-- ข้อความหวานๆ ด้านล่างรูป -->
+            <h2 class="text-2xl sm:text-3xl font-bold text-pinkPastel-500 mb-2">
+                คนกดน่ารักที่สุด ❤️
+            </h2>
+            <p class="font-prompt text-gray-600 text-sm sm:text-base mb-6 leading-relaxed">
+                ดอกไม้ช่อนี้ให้เธอเลยนะคนเก่ง <br>
+                ต่อจากนี้ขออนุญาตดูแลและอยู่ข้างๆ นะครับ 💕
+            </p>
+
+            <!-- ปุ่มย้อนกลับเล็กๆ เผื่ออยากเล่นใหม่ -->
+            <button id="btn-reset" 
+                class="font-prompt text-xs sm:text-sm text-pinkPastel-400 hover:text-pinkPastel-600 bg-pinkPastel-50 hover:bg-pinkPastel-100 px-4 py-2 rounded-full transition-colors duration-200 flex items-center gap-1.5 cursor-pointer">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+                </svg>
+                <span>เล่นใหม่อีกครั้ง</span>
+            </button>
+        </div>
+    </section>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // อ้างอิง DOM Elements
+            const pageConfess = document.getElementById('page-confess');
+            const pageSuccess = document.getElementById('page-success');
+            const btnAccept = document.getElementById('btn-accept');
+            const btnReject = document.getElementById('btn-reject');
+            const btnReset = document.getElementById('btn-reset');
+            const heartsContainer = document.getElementById('hearts-container');
+
+            let isRejectMoved = false;
+            let rejectCount = 0;
+            let confettiInterval = null;
+
+            // ข้อความน่ารักๆ ที่จะสุ่มเปลี่ยนบนปุ่ม "ไม่รับ" เวลาหนี
+            const cheekyTexts = [
+                "ไม่รับ",
+                "แน่ใจเหรอ? 😜",
+                "กดไม่โดนหรอก!",
+                "รับเถอะนะ 🥺",
+                "ทางนี้ๆ 💕",
+                "ไม่ให้กด! 😝",
+                "ใจร้ายจัง 😢",
+                "กดสีชมพูสิ 💖"
+            ];
+
+            // 1. สร้างแอนิเมชันหัวใจลอยพื้นหลังอย่างต่อเนื่อง
+            function createFloatingHeart() {
+                const heart = document.createElement('div');
+                heart.classList.add('floating-heart');
+                
+                const emojis = ['💖', '💗', '💓', '🌸', '💕', '🤍'];
+                heart.innerText = emojis[Math.floor(Math.random() * emojis.length)];
+                
+                // สุ่มตำแหน่งแนวนอน ขนาด และความเร็ว
+                const startLeft = Math.random() * 100;
+                const size = Math.random() * 18 + 14; // 14px - 32px
+                const duration = Math.random() * 4 + 5; // 5s - 9s
+                
+                heart.style.left = `${startLeft}vw`;
+                heart.style.fontSize = `${size}px`;
+                heart.style.animationDuration = `${duration}s`;
+                
+                heartsContainer.appendChild(heart);
+                
+                // ลบ element เมื่อจบแอนิเมชันเพื่อประหยัดหน่วยความจำ
+                setTimeout(() => {
+                    heart.remove();
+                }, duration * 1000);
+            }
+
+            // เริ่มสร้างหัวใจลอยทุกๆ 600ms
+            setInterval(createFloatingHeart, 600);
+            // สร้างชุดเริ่มต้นทันที
+            for (let i = 0; i < 6; i++) {
+                setTimeout(createFloatingHeart, i * 200);
+            }
+
+            // 2. ฟังก์ชันทำให้ปุ่ม "ไม่รับ" กระโดดหนีไปตำแหน่งสุ่มบนหน้าจอ
+            function dodgeButton(e) {
+                if (e) {
+                    e.preventDefault(); // ป้องกันการคลิกหรือซูมบนมือถือ
+                }
+
+                // ย้ายปุ่มออกมาอยู่ระดับ body เพื่อให้กำหนด position: fixed อ้างอิงกับหน้าจอได้แม่นยำไม่ติด transform ของการ์ด
+                if (!isRejectMoved) {
+                    const rect = btnReject.getBoundingClientRect();
+                    document.body.appendChild(btnReject);
+                    btnReject.style.position = 'fixed';
+                    btnReject.style.left = `${rect.left}px`;
+                    btnReject.style.top = `${rect.top}px`;
+                    btnReject.style.margin = '0';
+                    isRejectMoved = true;
+                }
+
+                // เปลี่ยนข้อความกวนๆ น่ารักๆ ทุกครั้งที่หนี
+                rejectCount++;
+                const textIndex = rejectCount % cheekyTexts.length;
+                btnReject.innerText = cheekyTexts[textIndex];
+
+                // ขยายปุ่ม "รับไหม" ให้ใหญ่ขึ้นทีละนิดเพื่อดึงดูดสายตา (สูงสุด 1.35 เท่า)
+                const acceptScale = Math.min(1 + (rejectCount * 0.04), 1.35);
+                btnAccept.style.transform = `scale(${acceptScale})`;
+
+                // คำนวณขอบเขตหน้าจอที่ปลอดภัย (ไม่ให้ปุ่มหลุดออกนอกขอบจอ)
+                const padding = 24; // ระยะห่างจากขอบจออย่างน้อย 24px
+                const btnWidth = btnReject.offsetWidth || 120;
+                const btnHeight = btnReject.offsetHeight || 50;
+
+                const maxX = window.innerWidth - btnWidth - padding;
+                const maxY = window.innerHeight - btnHeight - padding;
+
+                // สุ่มพิกัดใหม่ที่ห่างจากจุดเดิมพอสมควร
+                let randomX, randomY;
+                const currentX = parseFloat(btnReject.style.left) || 0;
+                const currentY = parseFloat(btnReject.style.top) || 0;
+
+                let attempts = 0;
+                do {
+                    randomX = Math.max(padding, Math.floor(Math.random() * maxX));
+                    randomY = Math.max(padding, Math.floor(Math.random() * maxY));
+                    attempts++;
+                } while (
+                    Math.hypot(randomX - currentX, randomY - currentY) < 100 && 
+                    attempts < 10
+                );
+
+                // กำหนดตำแหน่งใหม่
+                btnReject.style.left = `${randomX}px`;
+                btnReject.style.top = `${randomY}px`;
+            }
+
+            // ดักจับทั้งการเอาเมาส์ชี้ (Desktop) และการแตะ/กด (Mobile & Desktop)
+            btnReject.addEventListener('mouseover', dodgeButton);
+            btnReject.addEventListener('touchstart', dodgeButton, { passive: false });
+            btnReject.addEventListener('click', dodgeButton);
+
+            // 3. เอฟเฟกต์โปรยหัวใจและกลีบกุหลาบในหน้าที่สอง
+            function launchCelebrationConfetti() {
+                const items = ['🌹', '💖', '🌸', '✨', '💕', '❤️', '🌷'];
+                
+                function spawnConfetti() {
+                    const el = document.createElement('div');
+                    el.classList.add('confetti-item');
+                    el.innerText = items[Math.floor(Math.random() * items.length)];
+                    
+                    const left = Math.random() * 100;
+                    const size = Math.random() * 16 + 16;
+                    const duration = Math.random() * 2.5 + 2.5; // 2.5s - 5s
+                    
+                    el.style.left = `${left}vw`;
+                    el.style.fontSize = `${size}px`;
+                    el.style.animationDuration = `${duration}s`;
+                    
+                    document.body.appendChild(el);
+                    
+                    setTimeout(() => {
+                        el.remove();
+                    }, duration * 1000);
+                }
+
+                // โปรยชุดใหญ่ตอนเปิดตัว
+                for (let i = 0; i < 25; i++) {
+                    setTimeout(spawnConfetti, i * 80);
+                }
+
+                // โปรยต่อเนื่องเบาๆ
+                confettiInterval = setInterval(spawnConfetti, 350);
+            }
+
+            // 4. เมื่อกดปุ่ม "รับไหม" -> เปลี่ยนไปหน้าที่สอง
+            btnAccept.addEventListener('click', () => {
+                // ซ่อนปุ่มไม่รับทันที (กรณีมันลอยอยู่บน body)
+                btnReject.style.display = 'none';
+
+                // แอนิเมชันปิดหน้าแรก
+                pageConfess.classList.remove('scale-100', 'opacity-100');
+                pageConfess.classList.add('scale-90', 'opacity-0');
+
+                setTimeout(() => {
+                    pageConfess.classList.add('hidden');
+                    pageSuccess.classList.remove('hidden');
+                    
+                    // Trigger reflow เพื่อให้ transition ทำงานสมบูรณ์
+                    void pageSuccess.offsetWidth;
+                    
+                    pageSuccess.classList.remove('scale-95', 'opacity-0');
+                    pageSuccess.classList.add('scale-100', 'opacity-100');
+
+                    // เริ่มโปรยกลีบดอกไม้และหัวใจ
+                    launchCelebrationConfetti();
+                }, 350);
+            });
+
+            // 5. เมื่อกดปุ่ม "เล่นใหม่อีกครั้ง" -> รีเซ็ตกลับหน้าแรก
+            btnReset.addEventListener('click', () => {
+                if (confettiInterval) {
+                    clearInterval(confettiInterval);
+                }
+
+                // แอนิเมชันปิดหน้าที่สอง
+                pageSuccess.classList.remove('scale-100', 'opacity-100');
+                pageSuccess.classList.add('scale-95', 'opacity-0');
+
+                setTimeout(() => {
+                    pageSuccess.classList.add('hidden');
+
+                    // รีเซ็ตสถานะปุ่มต่างๆ
+                    rejectCount = 0;
+                    isRejectMoved = false;
+                    btnAccept.style.transform = 'scale(1)';
+                    
+                    btnReject.innerText = 'ไม่รับ';
+                    btnReject.style.position = 'static';
+                    btnReject.style.left = 'auto';
+                    btnReject.style.top = 'auto';
+                    btnReject.style.display = 'inline-block';
+                    
+                    // นำปุ่มไม่รับกลับเข้าไปในกล่องปุ่มเดิม
+                    const buttonsWrapper = document.getElementById('buttons-wrapper');
+                    buttonsWrapper.appendChild(btnReject);
+
+                    // แสดงหน้าแรกอีกครั้ง
+                    pageConfess.classList.remove('hidden');
+                    void pageConfess.offsetWidth;
+                    pageConfess.classList.remove('scale-90', 'opacity-0');
+                    pageConfess.classList.add('scale-100', 'opacity-100');
+                }, 350);
+            });
+
+            // ปรับตำแหน่งปุ่มไม่รับหากมีการหมุนจอหรือปรับขนาดหน้าต่างแล้วปุ่มหลุดขอบ
+            window.addEventListener('resize', () => {
+                if (isRejectMoved && btnReject.style.display !== 'none') {
+                    const padding = 20;
+                    const maxX = window.innerWidth - btnReject.offsetWidth - padding;
+                    const maxY = window.innerHeight - btnReject.offsetHeight - padding;
+                    const currentX = parseFloat(btnReject.style.left);
+                    const currentY = parseFloat(btnReject.style.top);
+
+                    if (currentX > maxX) btnReject.style.left = `${Math.max(padding, maxX)}px`;
+                    if (currentY > maxY) btnReject.style.top = `${Math.max(padding, maxY)}px`;
+                }
+            });
+        });
+    </script>
+</body>
+</html>
